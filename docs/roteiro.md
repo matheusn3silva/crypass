@@ -1,0 +1,48 @@
+# Roteiro das aulas
+
+Marque `[x]` ao terminar. Em **Notas**, o que ficou difícil e precisa voltar.
+
+## Fase 1: fundação e orientação a objetos
+
+- [ ] **1. A oficina.** Projeto, TypeScript, testes e lint. _Pacote, dependência, lockfile, compilador, monorepo._
+- [ ] **2. `PasswordPolicy`.** A primeira classe. _Classe, objeto, construtor, encapsulamento, objeto de valor._
+- [ ] **3. `PasswordGenerator`.** Sorteio seguro e testável. _Interface, injeção de dependência, polimorfismo, entropia, viés._
+- [ ] **4. `VaultItem` e `Vault`.** O cofre em memória, e testes automáticos no GitHub. _Entidade, composição contra herança, agregado, CI._
+
+## Fase 2: criptografia
+
+- [ ] **5. Da senha mestra à chave.** _Hash, sal, KDF, Argon2id, adaptador._
+- [ ] **6. Cifrar e decifrar.** _Simétrica, AES-GCM, IV, AAD, autenticidade._
+- [ ] **7. As duas caixinhas.** Chave do cofre, senha mestra e código de recuperação. _Criptografia de envelope, HKDF._
+
+## Fase 3: o app sem tela
+
+- [ ] **8. Casos de uso.** Criar, abrir, guardar, trocar. _SOLID, camada de aplicação, dublê de teste._
+- [ ] **9. Guardar no aparelho.** _IndexedDB, Repository, migração de formato._
+
+## Fase 4: a extensão
+
+- [ ] **10. Manifest V3.** A extensão abre no Chrome. _Manifesto, permissão, service worker, CSP._
+- [ ] **11. Primeiro uso e entrada.** _React, componente, estado, propriedades._
+- [ ] **12. Cofre, item e gerador.** _Lista, formulário, acessibilidade._
+- [ ] **13. Copiar, limpar e trancar.** _Offscreen, alarme, ciclo de vida._
+
+**Marco: versão 0.1, funcionando em um computador.**
+
+## Fase 5: sincronização
+
+- [ ] **14. O servidor.** _PostgreSQL, SQL, autenticação contra autorização, RLS._
+- [ ] **15. Enviar e receber.** _Offline primeiro, revisão, lápide, transação._
+- [ ] **16. Conflitos.** _Concorrência otimista._
+
+## Fase 6: o celular
+
+- [ ] **17. PWA.** Instalar e usar sem internet. _Manifesto web, cache, desempenho._
+- [ ] **18. Publicar o site.** _Hospedagem, cabeçalhos de segurança, implantação._
+
+## Fase 7: acabamento
+
+- [ ] **19. Backup e troca da senha mestra.** _Exportação cifrada, rotação de chave._
+- [ ] **20. Revisão de segurança e publicação.** _Modelo de ameaças, auditoria de dependências, Chrome Web Store._
+
+## Notas
