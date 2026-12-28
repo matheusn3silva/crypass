@@ -1,32 +1,42 @@
 # Design
 
-O protótipo clicável fica no canvas "CryPass" do Claude, com seis modelos (A a F). Este documento descreve o **modelo A**: escuro, roxo profundo, com cara de porta de cofre. Se outro for escolhido, troque as tabelas abaixo antes da aula 11; os nomes das cores continuam os mesmos, só mudam os valores.
+Um desenho só, a porta de cofre, em dois temas: **escuro** (modelo A) e **claro** (modelo B). O protótipo clicável fica no canvas "CryPass" do Claude, na página "Escolhido: A e B".
+
+O app segue o tema do sistema (`prefers-color-scheme`). Nas configurações, a pessoa pode fixar claro ou escuro.
 
 ## Cores
 
-| Nome | Valor | Uso |
-| --- | --- | --- |
-| `bg` | `#0f0c16` | Fundo |
-| `surface` | `#1a1425` | Campos |
-| `surface-raised` | `#2a1f3d` | Botão secundário |
-| `brand-deep` | `#2c1256` | Faixa do topo, a cor principal |
-| `brand` | `#6d3bd1` | Botão principal, com texto branco |
-| `brand-soft` | `#a98bff` | Chaves, item ativo, barras |
-| `highlight` | `#cdbcff` | Aviso de cópia, botão de entrada, texto de ação |
-| `text` | `#f3effa` | Texto |
-| `text-muted` | `#a79fb8` | Texto de apoio |
-| `line` | `#2f2542` | Divisórias |
-| `field-line` | `#7a669f` | Contorno de campos |
-| `alert` | `#ffb27a` | Conflito, símbolos da senha, foco do teclado |
-| `error` | `#ff9b8a` | Erro |
+As telas usam sempre o **nome** da cor (variável CSS), nunca o valor. O nome diz a função, não a cor: por isso `band`, e não "roxo escuro". Trocar de tema é trocar a tabela, sem mexer nas telas.
 
-Roxo escuro nunca é cor de texto sobre o fundo: não dá leitura. Contraste mínimo de 4,5:1.
+| Nome | Escuro | Claro | Uso |
+| --- | --- | --- | --- |
+| `bg` | `#0f0c16` | `#ffffff` | Fundo |
+| `field` | `#1a1425` | `#ffffff` | Campos |
+| `field-line` | `#7a669f` | `#80739c` | Contorno de campos |
+| `text` | `#f3effa` | `#1c1030` | Texto |
+| `text-muted` | `#a79fb8` | `#5d5470` | Texto de apoio |
+| `band` | `#2c1256` | `#dccbfa` | Faixa do topo |
+| `on-band` | `#ffffff` | `#1c1030` | Texto sobre a faixa |
+| `on-band-muted` | `#d9ccf5` | `#46366a` | Texto de apoio sobre a faixa |
+| `brand` | `#6d3bd1` | `#6d3bd1` | Botão principal, com texto branco |
+| `accent` | `#a98bff` | `#6d3bd1` | Chaves, aba ativa, barras |
+| `highlight` | `#cdbcff` | `#5426ad` | Aviso de cópia, botão de entrada, texto de ação |
+| `on-highlight` | `#160d26` | `#ffffff` | Texto sobre `highlight` |
+| `soft` | `#2a1f3d` | `#ebe2fb` | Botão secundário |
+| `panel` | `#1d1430` | `#efe7fd` | Topo do gerador |
+| `nav` | `#15101f` | `#faf7ff` | Barra de abas |
+| `line` | `#2f2542` | `#ddd3ee` | Divisórias |
+| `track` | `#3a2b55` | `#d3c3f3` | Fundo das barras |
+| `digit` | `#b79cff` | `#6d3bd1` | Números da senha |
+| `symbol` | `#ffb27a` | `#a8420a` | Símbolos da senha, conflito |
+| `focus` | `#ffb27a` | `#a8420a` | Contorno do foco do teclado |
+| `error` | `#ff9b8a` | `#b3261e` | Erro |
 
-As telas usam sempre o nome da cor (variável CSS), nunca o valor direto. É isso que permite trocar de modelo, ou oferecer tema claro e escuro, sem reescrever telas.
+Contraste mínimo: 4,5:1 para texto e 3:1 para contornos. As combinações desta tabela foram calculadas e passam; a mais justa é `symbol` sobre `soft` no claro, em 4,9:1. Mudou uma cor, calcule de novo.
 
 ## Letras
 
-Geist nas telas, Geist Mono nas senhas, embutidas no app (sem baixar do Google). Senhas usam cor por tipo: letras em `text`, números em `#b79cff`, símbolos em `alert`.
+Geist nas telas, Geist Mono nas senhas, embutidas no app (sem baixar do Google). Senhas usam cor por tipo: letras em `text`, números em `digit`, símbolos em `symbol`.
 
 ## Regras
 

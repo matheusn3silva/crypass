@@ -23,7 +23,7 @@ Marque `[x]` ao terminar. Em **Notas**, o que ficou difícil e precisa voltar.
 ## Fase 4: a extensão
 
 - [ ] **10. Manifest V3.** A extensão abre no Chrome. _Manifesto, permissão, service worker, CSP._
-- [ ] **11. Primeiro uso e entrada.** _React, componente, estado, propriedades._
+- [ ] **11. Primeiro uso e entrada.** Já com tema claro e escuro. _React, componente, estado, propriedades, variável CSS._
 - [ ] **12. Cofre, item e gerador.** _Lista, formulário, acessibilidade._
 - [ ] **13. Copiar, limpar e trancar.** _Offscreen, alarme, ciclo de vida._
 
