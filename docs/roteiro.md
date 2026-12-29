@@ -51,7 +51,7 @@ Páginas para mexer, criadas na própria aula em `docs/laboratorio/`. Só onde v
 
 | Aula | Mexer em | Descobrir |
 | --- | --- | --- |
-| 3 | Tamanho e tipos de caractere | O que aumenta mais a força: um símbolo ou mais comprimento |
+| [3](laboratorio/aula-03.html) | Tamanho e tipos de caractere | O que aumenta mais a força: um símbolo ou mais comprimento |
 | 5 | Memória e passagens do Argon2id | Por que demorar um segundo protege você e atrapalha o ladrão |
 | 6 | Uma letra do texto cifrado | Por que o cofre recusa um item adulterado, em vez de abrir errado |
 | 7 | Senha mestra e código de recuperação | Como duas chaves abrem o mesmo cofre |
