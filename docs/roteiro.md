@@ -45,4 +45,17 @@ Marque `[x]` ao terminar. Em **Notas**, o que ficou difícil e precisa voltar.
 - [ ] **19. Backup e troca da senha mestra.** _Exportação cifrada, rotação de chave._
 - [ ] **20. Revisão de segurança e publicação.** _Modelo de ameaças, auditoria de dependências, Chrome Web Store._
 
+## Laboratórios
+
+Páginas para mexer, criadas na própria aula em `docs/laboratorio/`. Só onde ver acontecer ensina mais do que ler.
+
+| Aula | Mexer em | Descobrir |
+| --- | --- | --- |
+| 3 | Tamanho e tipos de caractere | O que aumenta mais a força: um símbolo ou mais comprimento |
+| 5 | Memória e passagens do Argon2id | Por que demorar um segundo protege você e atrapalha o ladrão |
+| 6 | Uma letra do texto cifrado | Por que o cofre recusa um item adulterado, em vez de abrir errado |
+| 7 | Senha mestra e código de recuperação | Como duas chaves abrem o mesmo cofre |
+| 13 | Fechar o popup e esperar | Quem está vivo quando chega a hora de limpar a cópia |
+| 16 | Dois aparelhos sem internet | Como nasce um conflito e por que nenhuma senha some |
+
 ## Notas
