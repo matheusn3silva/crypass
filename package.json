@@ -12,7 +12,7 @@
     "typecheck": "npm run typecheck --workspaces",
     "lint": "eslint .",
     "check": "npm run typecheck && npm run lint && npm run test",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run"
   },
   "devDependencies": {
     "eslint": "10.17.0",
