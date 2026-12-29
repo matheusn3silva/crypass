@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Bloqueia qualquer acesso à rede: a página não tem como enviar nada. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Laboratório: força da senha</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #ffffff; --text: #1c1030; --text-muted: #5d5470;
+    --band: #dccbfa; --on-band: #1c1030; --on-band-muted: #46366a;
+    --accent: #6d3bd1; --panel: #efe7fd; --line: #ddd3ee; --track: #d3c3f3;
+    --field-line: #80739c; --digit: #6d3bd1; --symbol: #a8420a; --focus: #a8420a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f0c16; --text: #f3effa; --text-muted: #a79fb8;
+      --band: #2c1256; --on-band: #ffffff; --on-band-muted: #d9ccf5;
+      --accent: #a98bff; --panel: #1d1430; --line: #2f2542; --track: #3a2b55;
+      --field-line: #7a669f; --digit: #b79cff; --symbol: #ffb27a; --focus: #ffb27a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 Geist, system-ui, sans-serif; }
+  header { background: var(--band); color: var(--on-band); }
+  header > div, main { max-width: 680px; margin: 0 auto; padding: 20px 16px; }
+  h1 { margin: 0; font-size: 1.5rem; line-height: 1.25; text-wrap: balance; }
+  header p { margin: 6px 0 0; color: var(--on-band-muted); }
+  main { display: grid; gap: 24px; }
+  main > * { min-width: 0; margin: 0; }
+  h2 { margin: 0 0 4px; font-size: 1.05rem; }
+  p { margin: 0; }
+  .mission { background: var(--panel); border-radius: 10px; padding: 14px 16px; }
+  fieldset { border: 0; padding: 0; margin: 0; }
+  legend, .size-label { padding: 0; font-weight: 600; }
+  .size-label { display: flex; justify-content: space-between; }
+  input { accent-color: var(--accent); }
+  input[type="range"] { width: 100%; height: 44px; margin: 0; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .types { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 8px; }
+  .types label { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 12px; border: 1px solid var(--field-line); border-radius: 10px; }
+  .types input { width: 18px; height: 18px; margin: 0; flex: none; }
+  .types small { display: block; color: var(--text-muted); }
+  .sample { min-height: 3.2em; font: 1.25rem/1.6 "Geist Mono", ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+  .digits { color: var(--digit); }
+  .symbols { color: var(--symbol); }
+  .row + .row { margin-top: 16px; }
+  .row-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; }
+  .row-head strong, .size-label output { font-variant-numeric: tabular-nums; }
+  .bar { height: 14px; margin: 4px 0; border-radius: 7px; background: var(--track); overflow: hidden; }
+  .bar > div { height: 100%; background: var(--accent); }
+  #rival-bar { background: var(--symbol); }
+  .muted { color: var(--text-muted); font-size: 0.9rem; }
+  #verdict { font-size: 1.15rem; font-weight: 600; }
+  footer { border-top: 1px solid var(--line); padding-top: 16px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>O que deixa uma senha mais forte?</h1>
+    <p>Laboratório: não digite uma senha real. Esta página não guarda nem envia nada.</p>
+  </div>
+</header>
+
+<main>
+  <section class="mission">
+    <h2>Missão</h2>
+    <p>A rival tem 8 caracteres e usa os quatro tipos. Só com letras minúsculas, qual é o menor tamanho que vence essa rival?</p>
+    <p id="mission-status" aria-live="polite"></p>
+  </section>
+
+  <section>
+    <label class="size-label" for="size">Tamanho da sua senha <output id="size-value" for="size"></output></label>
+    <input id="size" type="range" min="8" max="32" value="8">
+    <fieldset>
+      <legend>Tipos de caractere</legend>
+      <div class="types" id="types"></div>
+    </fieldset>
+  </section>
+
+  <section>
+    <h2>Um exemplo sorteado</h2>
+    <p class="sample" id="sample"></p>
+  </section>
+
+  <section>
+    <div class="row">
+      <div class="row-head"><span>Sua senha</span><strong id="mine-bits"></strong></div>
+      <div class="bar"><div id="mine-bar"></div></div>
+      <p class="muted" id="mine-detail"></p>
+    </div>
+    <div class="row">
+      <div class="row-head"><span>Rival: 8 caracteres, quatro tipos</span><strong id="rival-bits"></strong></div>
+      <div class="bar"><div id="rival-bar"></div></div>
+      <p class="muted" id="rival-detail"></p>
+    </div>
+  </section>
+
+  <p id="verdict" aria-live="polite"></p>
+
+  <footer class="muted">
+    <p>A conta é opções por posição elevado ao tamanho, e só vale para senha sorteada. Cada bit a mais dobra as combinações.</p>
+    <p>Simplificado em relação ao app: o tamanho aqui vai até 32 (no CryPass, até 64), e a conta ignora a pequena redução causada pela regra de ter um caractere de cada tipo.</p>
+  </footer>
+</main>
+
+<script>
+  "use strict";
+  const TYPES = [
+    { id: "lowercase", name: "Minúsculas", characters: "abcdefghijklmnopqrstuvwxyz" },
+    { id: "uppercase", name: "Maiúsculas", characters: "ABCDEFGHIJKLMNOPQRSTUVWXYZ" },
+    { id: "digits", name: "Números", characters: "0123456789" },
+    { id: "symbols", name: "Símbolos", characters: "!@#$%&*()-_=+?" },
+  ];
+  const BAR_MAX_BITS = 200;
+  const byId = (id) => document.getElementById(id);
+  const optionsOf = (types) => types.reduce((sum, type) => sum + type.characters.length, 0);
+  const bitsOf = (options, size) => size * Math.log2(options);
+  const rival = { options: optionsOf(TYPES), size: 8 };
+
+  for (const type of TYPES) {
+    const label = document.createElement("label");
+    const input = Object.assign(document.createElement("input"), { type: "checkbox", id: type.id });
+    input.checked = type.id === "lowercase";
+    const text = document.createElement("span");
+    const count = document.createElement("small");
+    count.textContent = `${type.characters.length} opções`;
+    text.append(type.name, count);
+    label.append(input, text);
+    byId("types").append(label);
+  }
+
+  function randomIndex(max) {
+    const limit = 2 ** 32 - (2 ** 32 % max);
+    const buffer = new Uint32Array(1);
+    do { crypto.getRandomValues(buffer); } while (buffer[0] >= limit);
+    return buffer[0] % max;
+  }
+
+  function drawSample(types, size) {
+    const pool = types.flatMap((type) => Array.from(type.characters, (character) => ({ character, type: type.id })));
+    let drawn;
+    do {
+      drawn = Array.from({ length: size }, () => pool[randomIndex(pool.length)]);
+    } while (!types.every((type) => drawn.some((item) => item.type === type.id)));
+    return drawn;
+  }
+
+  function combinations(options, size) {
+    const log = size * Math.log10(options);
+    let zeros = Math.floor(log);
+    let lead = Math.round(10 ** (log - zeros));
+    if (lead === 10) { lead = 1; zeros += 1; }
+    return `cerca de ${lead} seguido de ${zeros} zeros`;
+  }
+
+  function times(bits) {
+    const factor = 2 ** bits;
+    if (factor >= 1e15) return "mais de 1 quatrilhão de vezes";
+    const number = new Intl.NumberFormat("pt-BR", { notation: "compact", compactDisplay: "long", maximumSignificantDigits: 2 }).format(factor);
+    return `cerca de ${number}${factor >= 999500 ? " de" : ""} ${factor < 2 ? "vez" : "vezes"}`;
+  }
+
+  function show(prefix, options, size) {
+    const bits = bitsOf(options, size);
+    byId(`${prefix}-bits`).textContent = `${Math.round(bits)} bits`;
+    byId(`${prefix}-bar`).style.width = `${(bits / BAR_MAX_BITS) * 100}%`;
+    byId(`${prefix}-detail`).textContent = `${options} opções por posição, ${size} posições: ${combinations(options, size)}`;
+  }
+
+  function missionStatus(types, options, size, difference) {
+    if (types.length !== 1 || types[0].id !== "lowercase") return "Deixe marcadas só as minúsculas para tentar.";
+    if (difference <= 0) return "Ainda não venceu.";
+    const shorterAlsoWins = bitsOf(options, size - 1) > bitsOf(rival.options, rival.size);
+    return shorterAlsoWins ? "Venceu, mas dá para vencer com uma senha menor." : "Missão cumprida: este é o menor tamanho que vence.";
+  }
+
+  function update() {
+    const size = Number(byId("size").value);
+    const selected = TYPES.filter((type) => byId(type.id).checked);
+    // Sem nenhum tipo não há senha: o último marcado não pode ser desmarcado.
+    for (const type of TYPES) byId(type.id).disabled = selected.length === 1 && selected[0] === type;
+
+    const options = optionsOf(selected);
+    const difference = bitsOf(options, size) - bitsOf(rival.options, rival.size);
+    byId("size-value").textContent = `${size} caracteres`;
+    byId("sample").replaceChildren(...drawSample(selected, size).map(({ character, type }) => {
+      const span = document.createElement("span");
+      span.className = type;
+      span.textContent = character;
+      return span;
+    }));
+    show("mine", options, size);
+    byId("verdict").textContent = difference === 0
+      ? "Empate: as duas têm a mesma força."
+      : `Sua senha é ${times(Math.abs(difference))} mais ${difference > 0 ? "difícil" : "fácil"} de adivinhar que a rival.`;
+    byId("mission-status").textContent = missionStatus(selected, options, size, difference);
+  }
+
+  show("rival", rival.options, rival.size);
+  document.querySelector("main").addEventListener("input", update);
+  update();
+</script>
+</body>
+</html>
