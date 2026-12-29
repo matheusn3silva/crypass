@@ -1,0 +1,23 @@
+{
+  "name": "crypass",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces",
+    "lint": "eslint .",
+    "check": "npm run typecheck && npm run lint && npm run test",
+    "test": "vitest run --passWithNoTests"
+  },
+  "devDependencies": {
+    "eslint": "10.17.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.79.0",
+    "vitest": "5.1.2"
+  }
+}
