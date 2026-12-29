@@ -49,7 +49,7 @@ crypass/
       domain/        PasswordPolicy, PasswordGenerator, VaultItem, Vault
       application/   CreateVault, UnlockVault, SaveItem, SyncVault, ...
       ports/         RandomSource, KeyDeriver, Cipher, VaultStore, SyncGateway, ...
-    infra/           WebCryptoCipher, Argon2KeyDeriver, IndexedDbVaultStore, SupabaseSyncGateway
+    infra/           WebCryptoRandomSource, WebCryptoCipher, Argon2KeyDeriver, IndexedDbVaultStore, SupabaseSyncGateway
     ui/              componentes e telas
   apps/
     extension/       manifest.json, popup, service worker, offscreen

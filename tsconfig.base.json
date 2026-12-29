@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    // ES2024 é o que o Chrome 120, nossa versão mínima, já entende.
+    "target": "ES2024",
+    // Sem "DOM": cada pacote que usa o navegador precisa pedir isso.
+    "lib": ["ES2024"],
+    "types": [],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "verbatimModuleSyntax": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "skipLibCheck": true,
+    "noEmit": true
+  }
+}

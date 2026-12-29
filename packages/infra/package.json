@@ -1,0 +1,11 @@
+{
+  "name": "@crypass/infra",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@crypass/core": "*"
+  }
+}

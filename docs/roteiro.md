@@ -4,9 +4,9 @@ Marque `[x]` ao terminar. Em **Notas**, o que ficou difícil e precisa voltar.
 
 ## Fase 1: fundação e orientação a objetos
 
-- [ ] **1. A oficina.** Conferir Git e Node.js no computador; projeto, TypeScript, testes e lint. _Pacote, dependência, lockfile, compilador, monorepo._
-- [ ] **2. `PasswordPolicy`.** A primeira classe. _Classe, objeto, construtor, encapsulamento, objeto de valor._
-- [ ] **3. `PasswordGenerator`.** Sorteio seguro e testável. _Interface, injeção de dependência, polimorfismo, entropia, viés._
+- [x] **1. A oficina.** Conferir Git e Node.js no computador; projeto, TypeScript, testes e lint. _Pacote, dependência, lockfile, compilador, monorepo._
+- [x] **2. `PasswordPolicy`.** A primeira classe. _Classe, objeto, construtor, encapsulamento, objeto de valor._
+- [x] **3. `PasswordGenerator`.** Sorteio seguro e testável. _Interface, injeção de dependência, polimorfismo, entropia, viés._
 - [ ] **4. `VaultItem` e `Vault`.** O cofre em memória, e testes automáticos no GitHub. _Entidade, composição contra herança, agregado, CI._
 
 ## Fase 2: criptografia
@@ -59,3 +59,6 @@ Páginas para mexer, criadas na própria aula em `docs/laboratorio/`. Só onde v
 | 16 | Dois aparelhos sem internet | Como nasce um conflito e por que nenhuma senha some |
 
 ## Notas
+
+- **Aula 1.** Rever quem pega cada erro: tipos acusam o que não existe ou não encaixa; lint acusa uso arriscado; teste acusa resultado errado.
+- **Aula 3.** Rever a diferença entre posição e caractere (o `nextInt` devolve a posição no alfabeto) e o limite de tentativas: o `generate` só repete se a política pede dois tipos ou mais, e desiste com erro depois de 100. Rever também entropia: o tamanho pesa mais que os tipos de caractere, porque é o expoente da conta.

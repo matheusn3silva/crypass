@@ -41,7 +41,7 @@ Trocar a senha mestra só refaz a caixinha A, sem recifrar tudo. Se houver suspe
 | Cifra | AES-256-GCM, IV de 96 bits sorteado a cada gravação |
 | AAD | versão do formato, id do cofre, id do item e revisão |
 | Código de recuperação | 160 bits sorteados mais dígitos de conferência, em 9 grupos de 4 |
-| Senha gerada | 20 caracteres por padrão, de 8 a 64, sem viés de sorteio |
+| Senha gerada | 20 caracteres por padrão, de 8 a 64, com pelo menos um de cada tipo marcado e sem viés de sorteio |
 | Senha mestra | Mínimo de 15 caracteres e estimativa de força; o app oferece sortear seis palavras |
 
 A Web Crypto não oferece Argon2id de forma ampla, então usamos uma biblioteca em WebAssembly. Isso exige `'wasm-unsafe-eval'` na política de conteúdo da extensão. Medir o tempo em um celular real na aula 17; a meta é até 2 segundos.
