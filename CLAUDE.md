@@ -25,6 +25,10 @@ O passo a passo de uma aula está na skill `/aula`.
 - Toda regra do núcleo tem teste. Rode `npm run check` (tipos, lint e testes) antes de dizer que algo está pronto e mostre o resultado real.
 - Crie pasta, pacote ou dependência só na aula que precisar deles. Dependência nova exige justificativa, versão exata e lockfile no commit.
 
+## Ambiente
+
+O desenvolvimento acontece no Windows, na pasta local do projeto. Dê comandos para PowerShell, um por vez, dizendo o que cada um faz. Os scripts do `package.json` precisam funcionar no Windows e no Linux (os testes automáticos do GitHub rodam em Linux): nada de `rm -rf`, `export` ou barras fixas em caminhos. Não escreva no repositório o caminho da pasta pessoal nem o nome de usuário do computador.
+
 ## Segurança: nunca quebre
 
 1. Senha mestra, código de recuperação, chaves e itens abertos nunca vão para rede, log, mensagem de erro, URL ou disco.

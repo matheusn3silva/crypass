@@ -1,6 +1,6 @@
 # Design
 
-Um desenho só, a porta de cofre, em dois temas: **escuro** (modelo A) e **claro** (modelo B). O protótipo clicável fica no canvas "CryPass" do Claude, na página "Escolhido: A e B".
+Um desenho só, a porta de cofre, em dois temas: **escuro** (modelo A) e **claro** (modelo B). O protótipo clicável fica no [canvas "CryPass"](https://claude.ai/artifact/7DJWMJ4nuhjYBxqE3xDtwA) do Claude (só abre na conta de quem o criou), na página "Escolhido: A e B".
 
 O app segue o tema do sistema (`prefers-color-scheme`). Nas configurações, a pessoa pode fixar claro ou escuro.
 
