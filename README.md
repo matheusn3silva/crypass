@@ -10,6 +10,7 @@ Cofre de senhas para Chrome e celular. Gera senhas fortes, guarda cada uma com u
 | [docs/seguranca.md](docs/seguranca.md) | O que protegemos, contra quem e como |
 | [docs/design.md](docs/design.md) | Cores, letras e telas |
 | [docs/adr](docs/adr) | Decisões de arquitetura e seus motivos |
+| [docs/glossario.md](docs/glossario.md) | Os termos do projeto em uma linha |
 | [docs/roteiro.md](docs/roteiro.md) | As 20 aulas e onde paramos |
 | [CLAUDE.md](CLAUDE.md) | Regras que o Claude Code segue aqui |
 
