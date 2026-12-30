@@ -5,4 +5,5 @@ export { PasswordPolicy, type CharacterType } from "./domain/PasswordPolicy";
 export { Salt } from "./domain/Salt";
 export { Vault } from "./domain/Vault";
 export { VaultItem, type VaultItemDetails } from "./domain/VaultItem";
+export type { KeyDeriver } from "./ports/KeyDeriver";
 export type { RandomSource } from "./ports/RandomSource";
