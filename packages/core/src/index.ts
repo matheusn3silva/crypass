@@ -1,4 +1,5 @@
 // Porta de entrada do núcleo: os apps só usam o que for exportado aqui.
+export { KdfParameters, type KdfCosts } from "./domain/KdfParameters";
 export { PasswordGenerator } from "./domain/PasswordGenerator";
 export { PasswordPolicy, type CharacterType } from "./domain/PasswordPolicy";
 export { Vault } from "./domain/Vault";
