@@ -11,7 +11,7 @@ Marque `[x]` ao terminar. Em **Notas**, o que ficou difícil e precisa voltar.
 
 ## Fase 2: criptografia
 
-- [ ] **5. Da senha mestra à chave.** _Hash, sal, KDF, Argon2id, adaptador._
+- [x] **5. Da senha mestra à chave.** _Hash, sal, KDF, Argon2id, adaptador._
 - [ ] **6. Cifrar e decifrar.** _Simétrica, AES-GCM, IV, AAD, autenticidade._
 - [ ] **7. As duas caixinhas.** Chave do cofre, senha mestra e código de recuperação. _Criptografia de envelope, HKDF._
 
@@ -52,7 +52,7 @@ Páginas para mexer, criadas na própria aula em `docs/laboratorio/`. Só onde v
 | Aula | Mexer em | Descobrir |
 | --- | --- | --- |
 | [3](laboratorio/aula-03.html) | Tamanho e tipos de caractere | O que aumenta mais a força: um símbolo ou mais comprimento |
-| 5 | Memória e passagens do Argon2id | Por que demorar um segundo protege você e atrapalha o ladrão |
+| [5](laboratorio/aula-05.html) | Memória e passagens do Argon2id | Por que demorar um segundo protege você e atrapalha o ladrão |
 | 6 | Uma letra do texto cifrado | Por que o cofre recusa um item adulterado, em vez de abrir errado |
 | 7 | Senha mestra e código de recuperação | Como duas chaves abrem o mesmo cofre |
 | 13 | Fechar o popup e esperar | Quem está vivo quando chega a hora de limpar a cópia |
@@ -63,3 +63,4 @@ Páginas para mexer, criadas na própria aula em `docs/laboratorio/`. Só onde v
 - **Aula 1.** Rever quem pega cada erro: tipos acusam o que não existe ou não encaixa; lint acusa uso arriscado; teste acusa resultado errado.
 - **Aula 3.** Rever a diferença entre posição e caractere (o `nextInt` devolve a posição no alfabeto) e o limite de tentativas: o `generate` só repete se a política pede dois tipos ou mais, e desiste com erro depois de 100. Rever também entropia: o tamanho pesa mais que os tipos de caractere, porque é o expoente da conta.
 - **Aula 4.** Rever referência e cópia: depois de `this.#lista = lista` existe uma lista só, com dois nomes. A busca por texto no cofre ficou para a aula 12, junto da tela que vai usá-la, e o sorteio do `id` ainda precisa de um adaptador, na aula 8.
+- **Aula 5.** Rever a diferença entre o login de um site, em que o servidor compara hashes, e o cofre, em que a senha mestra vira chave no aparelho e nada é comparado. Dentro do cofre os itens são cifrados, não são hashes: quem abre lê tudo; retomar na aula 6. Rever também memória e passagens (64 MiB com 3 passagens ocupam 64 MiB) e a cópia defensiva, que voltou no `Salt`.

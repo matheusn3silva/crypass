@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Bloqueia qualquer acesso à rede: a página não tem como enviar nada. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Laboratório: custo do Argon2id</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #ffffff; --text: #1c1030; --text-muted: #5d5470;
+    --band: #dccbfa; --on-band: #1c1030; --on-band-muted: #46366a;
+    --accent: #6d3bd1; --panel: #efe7fd; --line: #ddd3ee; --track: #d3c3f3;
+    --symbol: #a8420a; --focus: #a8420a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f0c16; --text: #f3effa; --text-muted: #a79fb8;
+      --band: #2c1256; --on-band: #ffffff; --on-band-muted: #d9ccf5;
+      --accent: #a98bff; --panel: #1d1430; --line: #2f2542; --track: #3a2b55;
+      --symbol: #ffb27a; --focus: #ffb27a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 Geist, system-ui, sans-serif; }
+  header { background: var(--band); color: var(--on-band); }
+  header > div, main { max-width: 680px; margin: 0 auto; padding: 20px 16px; }
+  h1 { margin: 0; font-size: 1.5rem; line-height: 1.25; text-wrap: balance; }
+  header p { margin: 6px 0 0; color: var(--on-band-muted); }
+  main { display: grid; gap: 24px; }
+  main > * { min-width: 0; margin: 0; }
+  h2 { margin: 0 0 4px; font-size: 1.05rem; }
+  p { margin: 0; }
+  .mission { background: var(--panel); border-radius: 10px; padding: 14px 16px; }
+  #mission-status { margin-top: 8px; font-weight: 600; }
+  .control { display: flex; justify-content: space-between; font-weight: 600; }
+  .control output, .row-head strong { font-variant-numeric: tabular-nums; }
+  input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--accent); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .row + .row { margin-top: 16px; }
+  .row-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; }
+  .bar { height: 14px; margin: 4px 0; border-radius: 7px; background: var(--track); overflow: hidden; }
+  .bar > div { height: 100%; background: var(--accent); }
+  .bar > .thief { background: var(--symbol); }
+  .muted { color: var(--text-muted); font-size: 0.9rem; }
+  #verdict { font-size: 1.15rem; font-weight: 600; }
+  footer { display: grid; gap: 8px; border-top: 1px solid var(--line); padding-top: 16px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Por que demorar um segundo protege você?</h1>
+    <p>Laboratório: não digite uma senha real. Esta página não guarda nem envia nada.</p>
+  </div>
+</header>
+
+<main>
+  <section class="mission">
+    <h2>Missão</h2>
+    <p>Faça o ladrão levar mais de 250 dias, sem você esperar mais de 2 segundos para abrir o cofre.</p>
+    <p id="mission-status" aria-live="polite"></p>
+  </section>
+
+  <section>
+    <label class="control" for="memory">Memória <output id="memory-value" for="memory"></output></label>
+    <input id="memory" type="range" min="0" max="6" value="2">
+    <label class="control" for="passes">Passagens <output id="passes-value" for="passes"></output></label>
+    <input id="passes" type="range" min="2" max="6" value="3">
+  </section>
+
+  <section>
+    <div class="row">
+      <div class="row-head"><span>Você espera, ao abrir o cofre</span><strong id="wait"></strong></div>
+      <div class="bar"><div id="wait-bar"></div></div>
+      <p class="muted">Você paga esse tempo uma vez, porque sabe a senha.</p>
+    </div>
+    <div class="row">
+      <div class="row-head"><span>O ladrão leva, em média</span><strong id="thief"></strong></div>
+      <div class="bar"><div class="thief" id="thief-bar"></div></div>
+      <p class="muted">Ele paga a cada tentativa: cerca de 104 bilhões, com 1.000 computadores.</p>
+    </div>
+    <div class="row">
+      <div class="row-head"><span>Tentativas que cabem juntas em uma placa de vídeo de 24 GiB</span><strong id="parallel"></strong></div>
+      <p class="muted">Só a memória muda este número. As passagens não.</p>
+    </div>
+  </section>
+
+  <p id="verdict" aria-live="polite"></p>
+
+  <footer class="muted">
+    <p>Os controles começam no mínimo que o CryPass aceita: 19 MiB e 2 passagens. O padrão é 64 MiB e 3 passagens.</p>
+    <p>Esta página não roda o Argon2id: ela estima a partir de medições em um notebook com Intel Core i5-3230M. No seu aparelho, os tempos serão outros.</p>
+    <p>A senha do exemplo tem 8 letras minúsculas sorteadas, e os computadores do ladrão são iguais ao notebook medido, com um programa mais rápido que o nosso. Um ladrão com máquinas melhores leva menos tempo.</p>
+  </footer>
+</main>
+
+<script>
+  "use strict";
+  const MEMORY_MIB = [19, 32, 64, 96, 128, 192, 256];
+  const DEFAULT_WORK = 64 * 3;
+  // Medidos com 64 MiB, 3 passagens e paralelismo 4 (ADR 0002). O tempo cresce com memória × passagens.
+  const APP_SECONDS = 1.022;
+  const THIEF_SECONDS = 0.139;
+  const THIEF_COMPUTERS = 1000;
+  // Em média, a senha aparece na metade das combinações.
+  const AVERAGE_GUESSES = 26 ** 8 / 2;
+  const WAIT_LIMIT = 2;
+  const THIEF_GOAL_DAYS = 250;
+  const MAX_FACTOR = (256 * 6) / DEFAULT_WORK;
+
+  const byId = (id) => document.getElementById(id);
+  const format = (value, digits) => value.toLocaleString("pt-BR", { maximumFractionDigits: digits });
+
+  function missionStatus(wait, days) {
+    if (wait > WAIT_LIMIT) return "Você está esperando mais de 2 segundos.";
+    if (days <= THIEF_GOAL_DAYS) return "O ladrão ainda leva 250 dias ou menos.";
+    return "Missão cumprida. Existe mais de uma combinação que funciona: procure outra.";
+  }
+
+  function comparison(factor, isDefault) {
+    if (isDefault) return "Este é o padrão do CryPass.";
+    if (factor === 1) return "Os dois tempos são iguais aos do padrão.";
+    const times = format(factor > 1 ? factor : 1 / factor, 1);
+    const unit = times === "1" || times.startsWith("1,") ? "vez" : "vezes";
+    return factor > 1
+      ? `Comparado ao padrão, os dois tempos ficaram ${times} ${unit} maiores.`
+      : `Comparado ao padrão, os dois tempos ficaram ${times} ${unit} menores.`;
+  }
+
+  function update() {
+    const memory = MEMORY_MIB[Number(byId("memory").value)];
+    const passes = Number(byId("passes").value);
+    const factor = (memory * passes) / DEFAULT_WORK;
+    const wait = APP_SECONDS * factor;
+    const days = (AVERAGE_GUESSES * THIEF_SECONDS * factor) / THIEF_COMPUTERS / 86400;
+
+    byId("memory-value").textContent = `${memory} MiB`;
+    byId("memory").setAttribute("aria-valuetext", `${memory} MiB`);
+    byId("passes-value").textContent = String(passes);
+    byId("wait").textContent = `${format(wait, 2)} s`;
+    byId("thief").textContent = `${format(days, 0)} dias`;
+    byId("parallel").textContent = `até ${format(Math.floor((24 * 1024) / memory), 0)}`;
+    for (const id of ["wait-bar", "thief-bar"]) byId(id).style.width = `${(factor / MAX_FACTOR) * 100}%`;
+    byId("verdict").textContent = comparison(factor, memory === 64 && passes === 3);
+    byId("mission-status").textContent = missionStatus(wait, days);
+  }
+
+  document.querySelector("main").addEventListener("input", update);
+  update();
+</script>
+</body>
+</html>
