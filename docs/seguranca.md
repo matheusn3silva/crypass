@@ -44,7 +44,7 @@ Trocar a senha mestra só refaz a caixinha A, sem recifrar tudo. Se houver suspe
 | Senha gerada | 20 caracteres por padrão, de 8 a 64, com pelo menos um de cada tipo marcado e sem viés de sorteio |
 | Senha mestra | Mínimo de 15 caracteres e estimativa de força; o app oferece sortear seis palavras |
 
-A Web Crypto não oferece Argon2id de forma ampla, então usamos uma biblioteca em WebAssembly. Isso exige `'wasm-unsafe-eval'` na política de conteúdo da extensão. Medir o tempo em um celular real na aula 17; a meta é até 2 segundos.
+A Web Crypto não oferece Argon2id de forma ampla, então usamos a `@noble/hashes`, em JavaScript puro ([ADR 0002](adr/0002-argon2id-com-noble-hashes.md)). Assim a política de conteúdo da extensão não precisa liberar WebAssembly. Medir o tempo em um celular real na aula 17; a meta é até 2 segundos.
 
 ## Com o cofre aberto
 
