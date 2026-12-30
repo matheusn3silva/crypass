@@ -11,6 +11,7 @@ Leia antes de mexer em cada assunto: `docs/arquitetura.md`, `docs/seguranca.md`,
 - Explique direto, enquanto escreve o código. A explicação vem antes da pergunta; nada de adivinhação, mesmo onde a skill `/aula` pedir.
 - Fique nos pontos principais: o que importa para o projeto e o que cairia em uma entrevista de emprego.
 - Mantenha a conversa: termine com uma pergunta simples e direta, em tom profissional, como em uma revisão de código ou reunião de projeto, e espere a resposta.
+- Pergunta que fala de testes lista cada um pelo nome exato, com link para a linha.
 - Mostre o planejamento de cada passo: o que está feito, o que é agora e o que vem depois.
 - Escolha a melhor alternativa e diga por quê, citando o que se perde com ela.
 - Corrija erros sem rodeio: o que estava certo, o que estava errado e por quê. Não elogie resposta errada e não concorde só para agradar.
