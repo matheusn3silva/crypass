@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Bloqueia qualquer acesso à rede: a página não tem como enviar nada. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Laboratório: chave, lacre e etiqueta</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #ffffff; --text: #1c1030; --text-muted: #5d5470;
+    --band: #dccbfa; --on-band: #1c1030; --on-band-muted: #46366a;
+    --accent: #6d3bd1; --panel: #efe7fd; --line: #ddd3ee;
+    --symbol: #a8420a; --focus: #a8420a; --error: #b3261e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f0c16; --text: #f3effa; --text-muted: #a79fb8;
+      --band: #2c1256; --on-band: #ffffff; --on-band-muted: #d9ccf5;
+      --accent: #a98bff; --panel: #1d1430; --line: #2f2542;
+      --symbol: #ffb27a; --focus: #ffb27a; --error: #ff9b8a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 Geist, system-ui, sans-serif; }
+  header { background: var(--band); color: var(--on-band); }
+  header > div, main { max-width: 680px; margin: 0 auto; padding: 20px 16px; }
+  h1 { margin: 0; font-size: 1.5rem; line-height: 1.25; text-wrap: balance; }
+  header p { margin: 6px 0 0; color: var(--on-band-muted); }
+  main { display: grid; gap: 24px; }
+  main > * { min-width: 0; margin: 0; }
+  h2, legend { margin: 0 0 4px; padding: 0; font-size: 1.05rem; font-weight: 600; }
+  p { margin: 0; }
+  .mission { background: var(--panel); border-radius: 10px; padding: 14px 16px; }
+  #mission-status { margin-top: 8px; font-weight: 600; }
+  .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+  fieldset label { display: flex; align-items: center; gap: 10px; min-height: 44px; border-top: 1px solid var(--line); cursor: pointer; }
+  input[type="radio"] { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  dl { display: grid; gap: 8px; margin: 0; }
+  dt { font-size: 0.9rem; color: var(--text-muted); }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  .mono { font-family: "Geist Mono", ui-monospace, Consolas, monospace; }
+  mark { background: none; color: var(--symbol); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .result { border-left: 6px solid var(--accent); border-radius: 10px; background: var(--panel); padding: 14px 16px; }
+  .result.wrong { border-left-color: var(--error); }
+  #verdict { font-size: 1.15rem; font-weight: 600; }
+  .muted { color: var(--text-muted); font-size: 0.9rem; }
+  footer { display: grid; gap: 8px; border-top: 1px solid var(--line); padding-top: 16px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Quem barra cada ataque: a chave, o lacre ou a etiqueta?</h1>
+    <p>Laboratório: não digite uma senha real. Esta página não guarda nem envia nada.</p>
+  </div>
+</header>
+
+<main>
+  <section class="mission">
+    <h2>Missão</h2>
+    <p>Você vai abrir o item “Banco”. Descubra qual ataque só a etiqueta impede.</p>
+    <p id="mission-status" aria-live="polite"></p>
+  </section>
+
+  <form class="controls">
+    <fieldset>
+      <legend>O que aconteceu</legend>
+      <label><input type="radio" name="attack" value="none" checked> Ninguém mexeu</label>
+      <label><input type="radio" name="attack" value="tamper"> Mudaram uma letra do texto cifrado</label>
+      <label><input type="radio" name="attack" value="swap"> Puseram o envelope do Fórum no lugar</label>
+      <label><input type="radio" name="attack" value="otherKey"> Tentaram abrir com outra chave</label>
+    </fieldset>
+    <fieldset>
+      <legend>Proteção</legend>
+      <label><input type="radio" name="protection" value="plain"> Só a chave</label>
+      <label><input type="radio" name="protection" value="sealed" checked> Chave e lacre</label>
+      <label><input type="radio" name="protection" value="labeled"> Chave, lacre e etiqueta (CryPass)</label>
+    </fieldset>
+  </form>
+
+  <section>
+    <h2>Na gaveta do Banco, no servidor</h2>
+    <dl>
+      <div><dt>Texto cifrado</dt><dd class="mono" id="ciphertext"></dd></div>
+      <div><dt>Lacre</dt><dd class="mono" id="seal"></dd></div>
+      <div><dt>Etiqueta que o app usa ao abrir</dt><dd id="label"></dd></div>
+    </dl>
+  </section>
+
+  <section class="result" id="result" aria-live="polite">
+    <p id="verdict"></p>
+    <p class="mono" id="opened"></p>
+  </section>
+
+  <footer class="muted">
+    <p>A senha guardada em “Banco” é <span class="mono">Falsa-Banco-26</span>, e a de “Fórum” é <span class="mono">Falsa-Forum-11</span>. As duas são inventadas.</p>
+    <p>A cifra é de verdade e roda no seu navegador, com chaves sorteadas agora. “Só a chave” usa o AES-CTR, que o CryPass não usa: está aqui para comparar. As outras opções usam o AES-GCM.</p>
+    <p>Para simplificar, o envelope leva só a senha, e a etiqueta, só o nome. No CryPass, o envelope leva o item inteiro, e a etiqueta leva a versão do formato, o id do cofre, o id do item e a revisão.</p>
+  </footer>
+</main>
+
+<script>
+  "use strict";
+  const PASSWORDS = { banco: "Falsa-Banco-26", forum: "Falsa-Forum-11" };
+  const SEAL_LENGTH = 16;
+  const ALGORITHMS = { plain: "AES-CTR", sealed: "AES-GCM", labeled: "AES-GCM" };
+
+  const byId = (id) => document.getElementById(id);
+  const encode = (text) => new TextEncoder().encode(text);
+  const hex = (bytes) => Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+  // Com a chave errada e sem lacre saem bytes quaisquer: o ponto marca os que não são letras.
+  const readable = (bytes) => Array.from(bytes, (byte) => (byte > 32 && byte < 127 ? String.fromCharCode(byte) : "·")).join("");
+
+  function algorithm(protection, iv, item) {
+    if (protection === "plain") return { name: "AES-CTR", counter: iv, length: 32 };
+    const gcm = { name: "AES-GCM", iv };
+    return protection === "labeled" ? { ...gcm, additionalData: encode(item) } : gcm;
+  }
+
+  const newKey = (name) => crypto.subtle.generateKey({ name, length: 256 }, false, ["encrypt", "decrypt"]);
+
+  async function seal(protection, item, key) {
+    const iv = crypto.getRandomValues(new Uint8Array(protection === "plain" ? 16 : 12));
+    const box = await crypto.subtle.encrypt(algorithm(protection, iv, item), key, encode(PASSWORDS[item]));
+    return { iv, bytes: new Uint8Array(box) };
+  }
+
+  async function prepare() {
+    const server = {};
+    for (const [protection, name] of Object.entries(ALGORITHMS)) {
+      const key = await newKey(name);
+      server[protection] = {
+        key,
+        otherKey: await newKey(name),
+        banco: await seal(protection, "banco", key),
+        forum: await seal(protection, "forum", key),
+      };
+    }
+    return server;
+  }
+
+  function showBox(bytes, protection, tamperedAt) {
+    const textLength = PASSWORDS.banco.length;
+    const target = byId("ciphertext");
+    target.replaceChildren();
+    if (tamperedAt === null) {
+      target.append(hex(bytes.slice(0, textLength)));
+    } else {
+      // Mudar um bit do byte muda só a segunda letra dele.
+      const mark = document.createElement("mark");
+      mark.textContent = hex(bytes.slice(tamperedAt, tamperedAt + 1))[1];
+      const before = hex(bytes.slice(0, tamperedAt + 1)).slice(0, -1);
+      target.append(before, mark, hex(bytes.slice(tamperedAt + 1, textLength)));
+    }
+    byId("seal").textContent = protection === "plain" ? "não tem" : hex(bytes.slice(-SEAL_LENGTH));
+    byId("label").textContent = protection === "labeled" ? "Banco, o item em que você clicou" : "não tem";
+  }
+
+  function showResult(opened) {
+    const correct = opened === PASSWORDS.banco;
+    byId("result").classList.toggle("wrong", opened !== null && !correct);
+    byId("verdict").textContent =
+      opened === null ? "Recusou, com erro. Nenhuma senha aparece."
+      : correct ? "Abriu, com a senha certa."
+      : "Abriu com a senha errada, sem nenhum aviso.";
+    byId("opened").textContent = opened ?? "";
+  }
+
+  const seen = new Set();
+  function showMission(attack, protection) {
+    seen.add(`${attack}/${protection}`);
+    const done = seen.has("swap/sealed") && seen.has("swap/labeled");
+    byId("mission-status").textContent = done
+      ? "Você achou: o mesmo ataque passa sem a etiqueta e é barrado com ela."
+      : "Teste cada ataque com “Chave e lacre” e depois com a etiqueta.";
+  }
+
+  let latest = 0;
+  async function update(server) {
+    const turn = ++latest;
+    const { attack, protection } = Object.fromEntries(new FormData(document.querySelector("form")));
+    const drawer = server[protection];
+    const { iv, bytes: stored } = attack === "swap" ? drawer.forum : drawer.banco;
+    const bytes = stored.slice();
+    const tamperedAt = attack === "tamper" ? PASSWORDS.banco.length - 1 : null;
+    if (tamperedAt !== null) bytes[tamperedAt] ^= 1;
+
+    const key = attack === "otherKey" ? drawer.otherKey : drawer.key;
+    const opened = await crypto.subtle
+      .decrypt(algorithm(protection, iv, "banco"), key, bytes)
+      .then((plain) => readable(new Uint8Array(plain)), () => null);
+    if (turn !== latest) return;
+
+    showBox(bytes, protection, tamperedAt);
+    showResult(opened);
+    showMission(attack, protection);
+  }
+
+  if (globalThis.crypto?.subtle) {
+    prepare().then((server) => {
+      document.querySelector("form").addEventListener("change", () => update(server));
+      return update(server);
+    });
+  } else {
+    byId("verdict").textContent = "Esta janela não libera a criptografia. Abra o arquivo no Chrome.";
+  }
+</script>
+</body>
+</html>
