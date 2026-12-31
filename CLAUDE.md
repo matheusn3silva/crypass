@@ -23,6 +23,15 @@ Leia antes de mexer em cada assunto: `docs/arquitetura.md`, `docs/seguranca.md`,
 
 O passo a passo de uma aula está na skill `/aula`.
 
+## Antes de entregar
+
+Antes de entregar ou explicar algo, confira item por item, com o rigor de uma revisão nas melhores empresas. O que falhar é corrigido antes de mostrar; o que não der para conferir é dito.
+
+- **Código:** as regras de segurança abaixo, uma a uma; uma fonte só para cada regra; entradas como a pessoa realmente digita; um teste que falha quando a regra é retirada; `npm run check`.
+- **Explicação:** número, linha e link conferidos no código ou na fonte oficial; resposta primeiro; termo novo definido; uma ideia por mensagem, curta; todo código mostrado existe no projeto.
+- **Laboratório:** jogado até o fim com mouse e só com teclado, em 360 px e nos dois temas; contraste calculado; nenhum pedido de rede; o que foi simplificado está escrito; a página não responde à pergunta da aula.
+- **Aprendizado:** todo erro achado vira teste, regra ou anotação, para não se repetir.
+
 ## Código
 
 - TypeScript em modo `strict`, sem `any`. Nomes de código em inglês, como nas empresas; comentários só para explicar um porquê, em português.
