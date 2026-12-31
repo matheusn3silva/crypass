@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Bloqueia qualquer acesso à rede: a página não tem como enviar nada. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Laboratório: duas caixinhas, um cofre</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #ffffff; --text: #1c1030; --text-muted: #5d5470;
+    --band: #dccbfa; --on-band: #1c1030; --on-band-muted: #46366a;
+    --brand: #6d3bd1; --accent: #6d3bd1; --highlight: #5426ad; --on-highlight: #ffffff;
+    --panel: #efe7fd; --soft: #ebe2fb; --line: #ddd3ee; --field-line: #80739c; --track: #d3c3f3;
+    --focus: #a8420a; --error: #b3261e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f0c16; --text: #f3effa; --text-muted: #a79fb8;
+      --band: #2c1256; --on-band: #ffffff; --on-band-muted: #d9ccf5;
+      --accent: #a98bff; --highlight: #cdbcff; --on-highlight: #160d26;
+      --panel: #1d1430; --soft: #2a1f3d; --line: #2f2542; --field-line: #7a669f; --track: #3a2b55;
+      --focus: #ffb27a; --error: #ff9b8a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 Geist, system-ui, sans-serif; }
+  header { background: var(--band); color: var(--on-band); }
+  header > div, main { max-width: 680px; margin: 0 auto; padding: 20px 16px; }
+  h1 { margin: 0; font-size: 1.5rem; line-height: 1.25; text-wrap: balance; }
+  header p { margin: 6px 0 0; color: var(--on-band-muted); }
+  main { display: grid; gap: 24px; }
+  main > * { min-width: 0; margin: 0; }
+  h2 { margin: 0 0 4px; font-size: 1.05rem; font-weight: 600; }
+  p { margin: 0; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .muted { color: var(--text-muted); font-size: 0.9rem; }
+  .mission { background: var(--panel); border-radius: 10px; padding: 14px 16px; }
+  .mission ol { margin: 0; padding-left: 1.4em; }
+  .mission .done { color: var(--text-muted); text-decoration: line-through; }
+  .mission .done::after { content: " (feita)"; }
+  #stage { position: relative; display: grid; gap: 16px; }
+  #pieces { display: flex; flex-wrap: wrap; gap: 10px; min-height: 48px; }
+  .piece { position: relative; z-index: 2; min-height: 48px; padding: 8px 16px; border: 0; border-radius: 10px; background: var(--highlight); color: var(--on-highlight); font-weight: 600; cursor: grab; touch-action: none; user-select: none; }
+  .piece[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--accent); }
+  .piece.held { z-index: 3; cursor: grabbing; }
+  .boxes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .box { min-height: 116px; padding: 12px; border: 2px solid var(--field-line); border-radius: 10px; background: var(--panel); text-align: left; }
+  .box.over { border-color: var(--accent); background: var(--soft); }
+  .box b, .box span { display: block; }
+  .box.refused { border-color: var(--error); }
+  .bar { height: 6px; margin-top: 10px; border-radius: 3px; background: var(--track); overflow: hidden; visibility: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .busy .bar { visibility: visible; }
+  #item { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 12px; border: 2px dashed var(--field-line); border-radius: 10px; }
+  #item.open { border-style: solid; border-color: var(--accent); }
+  #key, #hint { position: absolute; left: 0; top: 0; z-index: 4; pointer-events: none; opacity: 0; }
+  #key { padding: 4px 10px; border-radius: 10px; background: var(--accent); color: var(--bg); font-size: 0.9rem; font-weight: 600; }
+  #hint { width: 26px; height: 26px; margin: -13px; border: 4px solid var(--focus); border-radius: 50%; }
+  fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+  fieldset label { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+  input[type="radio"] { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+  .mono, code { font-family: "Geist Mono", ui-monospace, Consolas, monospace; }
+  .result { border-left: 6px solid var(--accent); border-radius: 10px; background: var(--panel); padding: 14px 16px; }
+  .result.wrong { border-left-color: var(--error); }
+  #verdict { font-size: 1.15rem; font-weight: 600; }
+  #code { margin-top: 6px; font-size: 0.9rem; overflow-wrap: anywhere; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .actions button { min-height: 44px; padding: 8px 16px; border: 0; border-radius: 10px; background: var(--soft); }
+  .actions .main { background: var(--brand); color: #ffffff; font-weight: 600; }
+  footer { display: grid; gap: 8px; border-top: 1px solid var(--line); padding-top: 16px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Duas caixinhas, um cofre: qual entrada continua valendo?</h1>
+    <p>Laboratório: não digite uma senha real. Esta página não guarda nem envia nada.</p>
+  </div>
+</header>
+
+<main>
+  <section class="mission">
+    <h2>Missão</h2>
+    <ol>
+      <li id="both">Abra o item “Banco” pelas duas caixinhas.</li>
+      <li id="paper">Troque a senha mestra e abra de novo com o código do papel.</li>
+      <li id="stolen">Descubra qual senha ainda abre a cópia que o ladrão fez antes da troca.</li>
+    </ol>
+  </section>
+
+  <section id="stage">
+    <div>
+      <h2>Seu chaveiro</h2>
+      <p class="muted">Arraste uma peça até uma caixinha. Ou clique na peça e depois na caixinha.</p>
+    </div>
+    <div id="pieces"></div>
+    <fieldset id="which" hidden>
+      <legend class="muted">Qual cofre está na mesa</legend>
+      <label><input type="radio" name="vault" value="today" checked> O de hoje</label>
+      <label><input type="radio" name="vault" value="stolen"> A cópia que o ladrão fez antes da troca</label>
+    </fieldset>
+    <div class="boxes">
+      <button class="box" data-box="master"><b>Caixinha da senha mestra</b><span class="muted">fechada</span><span class="bar"><i></i></span></button>
+      <button class="box" data-box="recovery"><b>Caixinha da recuperação</b><span class="muted">fechada</span><span class="bar"><i></i></span></button>
+    </div>
+    <div id="item"><b>Item “Banco”</b><span class="mono" id="content">cifrado</span></div>
+    <span id="key" aria-hidden="true">chave do cofre</span>
+    <span id="hint" aria-hidden="true"></span>
+  </section>
+
+  <section class="result" id="result" aria-live="polite">
+    <p id="verdict">Cada caixinha guarda uma cópia da mesma chave do cofre.</p>
+    <p class="mono" id="code"></p>
+  </section>
+
+  <div class="actions">
+    <button class="main" id="change">Trocar a senha mestra</button>
+    <button id="restart">Recomeçar</button>
+  </div>
+
+  <footer class="muted">
+    <p>A senha guardada em “Banco” é <span class="mono">Falsa-Banco-26</span>. Ela, as senhas mestras e o código são inventados aqui.</p>
+    <p>A cifra é de verdade: AES-GCM para as caixinhas e o item, e HKDF para o código. A senha mestra usa o PBKDF2, que o navegador já tem; o CryPass usa o Argon2id. A espera foi esticada para dar tempo de ver.</p>
+    <p>As linhas de código usam os nomes do teste <code>vaultAccess.test.ts</code>.</p>
+  </footer>
+</main>
+
+<script>
+  "use strict";
+  const PIECES = { current: "Senha mestra", old: "Senha antiga", paper: "Código do papel" };
+  const BOXES = { master: "da senha mestra", recovery: "da recuperação" };
+  const WAIT_MS = 900;
+  const HOVER_MS = 220;
+
+  const byId = (id) => document.getElementById(id);
+  const all = (selector) => [...document.querySelectorAll(selector)];
+  const encode = (text) => new TextEncoder().encode(text);
+  const random = (length) => crypto.getRandomValues(new Uint8Array(length));
+  const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  async function derive(algorithm, secret) {
+    const material = await crypto.subtle.importKey("raw", secret, algorithm.name, false, ["deriveBits"]);
+    return crypto.subtle.deriveBits({ hash: "SHA-256", ...algorithm }, material, 256);
+  }
+  const aes = (key, usage) => crypto.subtle.importKey("raw", key, "AES-GCM", false, [usage]);
+
+  async function seal(key, plain, label) {
+    const algorithm = { name: "AES-GCM", iv: random(12), additionalData: encode(label) };
+    return { algorithm, bytes: await crypto.subtle.encrypt(algorithm, await aes(key, "encrypt"), plain) };
+  }
+  async function open(key, box, label) {
+    const algorithm = { ...box.algorithm, additionalData: encode(label) };
+    return crypto.subtle.decrypt(algorithm, await aes(key, "decrypt"), box.bytes);
+  }
+
+  // O sal fica junto do cofre: quem copia o cofre leva o sal também.
+  const keyFrom = (piece, vault) =>
+    piece === "paper"
+      ? derive({ name: "HKDF", salt: new Uint8Array(), info: encode("crypass:v1:recovery-key") }, state.secrets.paper)
+      : derive({ name: "PBKDF2", salt: vault.salt, iterations: 600_000 }, state.secrets[piece]);
+
+  let state;
+  let busy = false;
+  let selected = null;
+
+  async function start() {
+    if (busy) return;
+    busy = true;
+    const vaultKey = random(32);
+    const today = { salt: random(16) };
+    state = { secrets: { current: random(16), paper: random(20) }, vaults: { today }, seen: new Set() };
+    today.master = await seal(await keyFrom("current", today), vaultKey, "master");
+    today.recovery = await seal(await keyFrom("paper", today), vaultKey, "recovery");
+    today.item = await seal(vaultKey, encode("Falsa-Banco-26"), "item-1");
+    all(".mission li").forEach((line) => line.classList.remove("done"));
+    byId("which").hidden = true;
+    byId("change").hidden = false;
+    document.querySelector("[value=today]").checked = true;
+    showPieces(["current", "paper"]);
+    closeAll();
+    say("Cada caixinha guarda uma cópia da mesma chave do cofre.", "");
+    busy = false;
+    showHint();
+  }
+
+  async function changePassword() {
+    if (busy) return;
+    busy = true;
+    const { vaults, secrets } = state;
+    const before = vaults.today;
+    const vaultKey = await open(await keyFrom("current", before), before.master, "master");
+    secrets.old = secrets.current;
+    secrets.current = random(16);
+    // Só a caixinha da senha é nova: a da recuperação e o item são os mesmos de antes.
+    const after = { ...before, salt: random(16) };
+    after.master = await seal(await keyFrom("current", after), vaultKey, "master");
+    state.vaults = { today: after, stolen: before };
+    byId("change").hidden = true;
+    byId("which").hidden = false;
+    showPieces(["current", "old", "paper"]);
+    closeAll();
+    say("Senha trocada: 1 caixinha refeita, nenhum item refeito.", 'await wrapper.wrap(vaultKey, newKey, "master");');
+    busy = false;
+    // O botão clicado sumiu: sem isto, quem usa teclado voltaria ao começo da página.
+    document.querySelector(".piece").focus();
+  }
+
+  async function tryKey(piece, boxElement) {
+    if (busy) return;
+    busy = true;
+    select(null);
+    hint?.cancel();
+    closeAll();
+    const box = boxElement.dataset.box;
+    const which = document.querySelector("[name=vault]:checked").value;
+    const vault = state.vaults[which];
+    const status = boxElement.querySelector(".muted");
+    boxElement.classList.add("busy");
+    status.textContent = "await: esperando a Promise…";
+    say("Transformando a peça em chave…", "");
+    boxElement.querySelector("i").animate([{ width: "0%" }, { width: "100%" }], { duration: WAIT_MS, easing: calm ? "steps(4)" : "linear" });
+
+    const attempt = keyFrom(piece, vault).then((key) => open(key, vault[box], box));
+    const [vaultKey] = await Promise.all([attempt.catch(refusal), pause(WAIT_MS)]);
+    const line = codeLine(piece, box, which);
+    boxElement.classList.remove("busy");
+
+    if (vaultKey === null) {
+      boxElement.classList.add("refused");
+      status.textContent = "recusou";
+      if (!calm) boxElement.animate([0, -6, 6, -4, 0].map((x) => ({ transform: `translateX(${x}px)` })), 300);
+      say(`${labelOf(piece)} não abre a caixinha ${BOXES[box]}. DecryptionError.`, line, true);
+    } else {
+      status.textContent = "aberta";
+      await flyKey(boxElement);
+      byId("content").textContent = new TextDecoder().decode(await open(vaultKey, vault.item, "item-1"));
+      byId("item").classList.add("open");
+      say(which === "stolen" && box === "master" ? "Abriu: a cópia ainda tem a caixinha de antes da troca." : "Abriu: a caixinha entregou a chave do cofre, e ela abriu o item.", line);
+      record(piece, box, which);
+    }
+    busy = false;
+  }
+
+  // Só a recusa da cifra conta como "não abre"; qualquer outra falha é defeito da página.
+  function refusal(error) {
+    if (error.name === "OperationError") return null;
+    throw error;
+  }
+
+  function codeLine(piece, box, which) {
+    const changed = Boolean(state.vaults.stolen);
+    const keys = { current: changed ? "newKey" : "masterKey", old: "oldKey", paper: "recoveryKey" };
+    const masterBox = !changed ? "masterBox" : which === "stolen" ? "oldBox" : "newBox";
+    return `await wrapper.unwrap(${box === "master" ? masterBox : "recoveryBox"}, ${keys[piece]}, "${box}");`;
+  }
+
+  const labelOf = (piece) => document.querySelector(`[data-piece=${piece}]`).textContent;
+
+  function record(piece, box, which) {
+    const { seen, vaults } = state;
+    const changed = Boolean(vaults.stolen);
+    if (which === "today") seen.add(box);
+    if (seen.has("master") && seen.has("recovery")) byId("both").classList.add("done");
+    if (changed && which === "today" && piece === "paper") byId("paper").classList.add("done");
+    if (which === "stolen" && piece === "old") byId("stolen").classList.add("done");
+  }
+
+  function say(verdict, code, wrong = false) {
+    byId("verdict").textContent = verdict;
+    byId("code").textContent = code;
+    byId("result").classList.toggle("wrong", wrong);
+  }
+
+  function closeAll() {
+    all(".box").forEach((box) => {
+      box.classList.remove("refused", "over");
+      box.querySelector(".muted").textContent = "fechada";
+    });
+    byId("item").classList.remove("open");
+    byId("content").textContent = "cifrado";
+  }
+
+  const center = (element) => {
+    const rect = element.getBoundingClientRect();
+    const base = byId("stage").getBoundingClientRect();
+    return `translate(${rect.left - base.left + rect.width / 2}px, ${rect.top - base.top + rect.height / 2}px)`;
+  };
+  function flyKey(from) {
+    if (calm) return Promise.resolve();
+    const [start, end] = [from, byId("item")].map((element) => `${center(element)} translate(-50%, -50%)`);
+    return byId("key").animate([{ transform: start, opacity: 1 }, { transform: end, opacity: 1 }], { duration: 700, easing: "ease-in-out" }).finished;
+  }
+  let hint = null;
+  function showHint() {
+    hint?.cancel();
+    if (calm) return;
+    const [start, end] = [document.querySelector(".piece"), document.querySelector(".box")].map(center);
+    hint = byId("hint").animate(
+      [{ transform: start, opacity: 0 }, { transform: start, opacity: 1, offset: 0.15 }, { transform: end, opacity: 1, offset: 0.75 }, { transform: end, opacity: 0 }],
+      { duration: 2200, iterations: Infinity, easing: "ease-in-out" },
+    );
+  }
+
+  function select(piece) {
+    selected = piece;
+    all(".piece").forEach((element) => element.setAttribute("aria-pressed", String(element.dataset.piece === piece)));
+  }
+
+  function showPieces(names) {
+    selected = null;
+    byId("pieces").replaceChildren(...names.map((name) => {
+      const piece = document.createElement("button");
+      piece.className = "piece";
+      piece.dataset.piece = name;
+      piece.textContent = name === "current" && names.includes("old") ? "Senha nova" : PIECES[name];
+      piece.setAttribute("aria-pressed", "false");
+      enableDrag(piece);
+      return piece;
+    }));
+  }
+
+  function enableDrag(piece) {
+    let origin = null;
+    let target = null;
+    let moved = false;
+    let timer;
+    const leave = () => {
+      clearTimeout(timer);
+      target?.classList.remove("over");
+      target = null;
+    };
+    const drop = () => {
+      const box = target;
+      leave();
+      origin = null;
+      piece.style.transform = "";
+      piece.classList.remove("held");
+      if (box) tryKey(piece.dataset.piece, box);
+    };
+    piece.addEventListener("pointerdown", (event) => {
+      if (busy) return;
+      piece.setPointerCapture(event.pointerId);
+      origin = [event.clientX, event.clientY];
+      moved = false;
+      piece.classList.add("held");
+    });
+    piece.addEventListener("pointermove", (event) => {
+      if (!origin) return;
+      const [x, y] = [event.clientX - origin[0], event.clientY - origin[1]];
+      if (Math.hypot(x, y) > 5) { moved = true; hint?.cancel(); }
+      piece.style.transform = `translate(${x}px, ${y}px)`;
+      const inside = all(".box").find((box) => {
+        const rect = box.getBoundingClientRect();
+        return event.clientX > rect.left && event.clientX < rect.right && event.clientY > rect.top && event.clientY < rect.bottom;
+      });
+      if (inside === target) return;
+      leave();
+      if (!inside) return;
+      target = inside;
+      inside.classList.add("over");
+      // Parar em cima já basta; só atravessar uma caixinha não conta.
+      timer = setTimeout(drop, HOVER_MS);
+    });
+    piece.addEventListener("pointerup", () => { if (origin) drop(); });
+    piece.addEventListener("pointercancel", () => { leave(); if (origin) drop(); });
+    piece.addEventListener("click", () => {
+      if (moved || busy) return;
+      select(selected === piece.dataset.piece ? null : piece.dataset.piece);
+    });
+  }
+
+  if (globalThis.crypto?.subtle) {
+    all(".box").forEach((box) => box.addEventListener("click", () => {
+      if (selected) tryKey(selected, box);
+      else if (!busy) say("Escolha primeiro uma peça do chaveiro.", "");
+    }));
+    byId("change").addEventListener("click", changePassword);
+    byId("restart").addEventListener("click", start);
+    addEventListener("resize", () => { if (hint?.playState === "running") showHint(); });
+    byId("which").addEventListener("change", () => { closeAll(); say("Outro cofre na mesa. Tente cada peça.", ""); });
+    start();
+  } else {
+    byId("verdict").textContent = "Esta janela não libera a criptografia. Abra o arquivo no Chrome.";
+  }
+</script>
+</body>
+</html>

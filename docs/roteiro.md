@@ -13,7 +13,7 @@ Marque `[x]` ao terminar. Em **Notas**, o que ficou difícil e precisa voltar.
 
 - [x] **5. Da senha mestra à chave.** _Hash, sal, KDF, Argon2id, adaptador._
 - [x] **6. Cifrar e decifrar.** _Simétrica, AES-GCM, IV, AAD, autenticidade._
-- [ ] **7. As duas caixinhas.** Chave do cofre, senha mestra e código de recuperação. _Criptografia de envelope, HKDF._
+- [x] **7. As duas caixinhas.** Chave do cofre, senha mestra e código de recuperação. _Criptografia de envelope, HKDF._
 
 ## Fase 3: o app sem tela
 
@@ -59,7 +59,7 @@ Páginas para mexer, criadas na própria aula em `docs/laboratorio/`. Só onde v
 | [3](laboratorio/aula-03.html) | Tamanho e tipos de caractere | O que aumenta mais a força: um símbolo ou mais comprimento |
 | [5](laboratorio/aula-05.html) | Memória e passagens do Argon2id | Por que demorar um segundo protege você e atrapalha o ladrão |
 | [6](laboratorio/aula-06.html) | O ataque e a proteção | Quem barra cada ataque: a chave, o lacre ou a etiqueta |
-| 7 | Senha mestra e código de recuperação | Como duas chaves abrem o mesmo cofre |
+| [7](laboratorio/aula-07.html) | Senha mestra e código de recuperação | Como duas chaves abrem o mesmo cofre |
 | 13 | Fechar o popup e esperar | Quem está vivo quando chega a hora de limpar a cópia |
 | 16 | Dois aparelhos sem internet | Como nasce um conflito e por que nenhuma senha some |
 
@@ -70,3 +70,4 @@ Páginas para mexer, criadas na própria aula em `docs/laboratorio/`. Só onde v
 - **Aula 4.** Rever referência e cópia: depois de `this.#lista = lista` existe uma lista só, com dois nomes. A busca por texto no cofre ficou para a aula 12, junto da tela que vai usá-la, e o sorteio do `id` ainda precisa de um adaptador, na aula 8.
 - **Aula 5.** Rever a diferença entre o login de um site, em que o servidor compara hashes, e o cofre, em que a senha mestra vira chave no aparelho e nada é comparado. Dentro do cofre os itens são cifrados, não são hashes: quem abre lê tudo; retomar na aula 6. Rever também memória e passagens (64 MiB com 3 passagens ocupam 64 MiB) e a cópia defensiva, que voltou no `Salt`.
 - **Aula 6.** Rever quem barra cada ataque: sem a chave ninguém lê, o lacre acusa um conteúdo alterado, e a etiqueta (AAD) acusa um envelope trocado, que chega com o lacre intacto. Rever também a regra para escolher: hash para conferir, criptografia para ler de novo. Falta montar a etiqueta completa, com versão do formato, id do cofre, id do item e revisão; entra quando o cofre for guardado no aparelho.
+- **Aula 7.** Rever o que fica dentro das caixinhas: uma cópia da chave do cofre, não as senhas. Rever a assinatura do método: o tipo depois dos dois pontos diz o que sai, e o `parse` devolve um objeto `RecoveryCode`, não um texto. Rever também os tamanhos do código: 32 caracteres sorteados mais 4 de conferência, 36 no total. A rotação da chave do cofre, para quando a senha antiga vazou, fica para a aula 19.
