@@ -11,3 +11,4 @@ export { VaultKeyWrapper, type KeyBox } from "./domain/VaultKeyWrapper";
 export { DecryptionError, type Cipher, type EncryptedData } from "./ports/Cipher";
 export type { KeyDeriver } from "./ports/KeyDeriver";
 export type { RandomSource } from "./ports/RandomSource";
+export type { RecoveryKeyDeriver } from "./ports/RecoveryKeyDeriver";
