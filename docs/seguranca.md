@@ -30,7 +30,7 @@ flowchart TD
   V -->|AES-256-GCM| I[Cada item do cofre]
 ```
 
-Trocar a senha mestra só refaz a caixinha A, sem recifrar tudo. Se houver suspeita de que a senha antiga vazou, isso não basta: é preciso sortear outra chave do cofre, recifrar os itens e trocar as senhas dos sites.
+Trocar a senha mestra só refaz a caixinha A, sem recifrar tudo. Se houver suspeita de que a senha antiga vazou, isso não basta: é preciso sortear outra chave do cofre, recifrar os itens e trocar as senhas dos sites. As alternativas descartadas estão no [ADR 0003](adr/0003-chave-do-cofre-em-duas-caixinhas.md).
 
 ## Parâmetros
 
@@ -39,8 +39,10 @@ Trocar a senha mestra só refaz a caixinha A, sem recifrar tudo. Se houver suspe
 | Argon2id | 64 MiB, 3 passagens, paralelismo 4, sal de 16 bytes, saída de 32 bytes. Acima do mínimo da OWASP (19 MiB, 2 passagens, paralelismo 1) |
 | Parâmetros do Argon2id | Gravados junto do cofre, para poder aumentar depois. O app recusa valores abaixo do mínimo da OWASP, senão um servidor malicioso poderia enfraquecê-los |
 | Cifra | AES-256-GCM, IV de 96 bits sorteado a cada gravação |
-| AAD | versão do formato, id do cofre, id do item e revisão |
-| Código de recuperação | 160 bits sorteados mais dígitos de conferência, em 9 grupos de 4 |
+| AAD dos itens | versão do formato, id do cofre, id do item e revisão |
+| AAD das caixinhas | `crypass:v1:vault-key:master` e `crypass:v1:vault-key:recovery` |
+| Código de recuperação | 160 bits sorteados, em 32 caracteres do Base32 de Crockford, mais 4 de conferência: 9 grupos de 4 |
+| Chave do código | HKDF-SHA-256, sem sal, `info` igual a `crypass:v1:recovery-key`, saída de 32 bytes |
 | Senha gerada | 20 caracteres por padrão, de 8 a 64, com pelo menos um de cada tipo marcado e sem viés de sorteio |
 | Senha mestra | Mínimo de 15 caracteres e estimativa de força; o app oferece sortear seis palavras |
 

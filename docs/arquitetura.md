@@ -68,7 +68,9 @@ As pastas nascem na aula que precisar delas.
 | `RandomSource` | "Me dê um número aleatório" | Interface, polimorfismo |
 | `VaultItem` | Nome, usuário, site, senha e histórico | Entidade e identidade |
 | `Vault` | Coleção de itens; busca, inclui, altera, remove | Composição, agregado |
-| `KeyDeriver`, `Cipher` | Derivar chave, cifrar e decifrar | Inversão de dependência (o D de SOLID) |
+| `KeyDeriver`, `RecoveryKeyDeriver`, `Cipher` | Derivar chave, cifrar e decifrar | Inversão de dependência (o D de SOLID) |
+| `VaultKey`, `RecoveryCode` | Chave do cofre e código de recuperação; não deixam existir valor inválido | Tipo próprio em vez de bytes soltos, construtor privado |
+| `VaultKeyWrapper` | Fecha e abre as duas caixinhas da chave do cofre | Reuso: usa a mesma `Cipher` dos itens |
 | `VaultStore`, `SyncGateway` | Guardar no aparelho, conversar com o servidor | Padrões Repository e Gateway |
 | `UnlockVault`, `SaveItem`, ... | Um caso de uso por classe | Responsabilidade única (o S de SOLID) |
 
