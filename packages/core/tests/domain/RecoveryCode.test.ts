@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
-import type { RandomSource } from "../ports/RandomSource";
-import { InvalidRecoveryCodeError, RecoveryCode } from "./RecoveryCode";
+import type { RandomSource } from "../../src/ports/RandomSource";
+import { InvalidRecoveryCodeError, RecoveryCode } from "../../src/domain/RecoveryCode";
 
 // Dublê: devolve os números da lista, na ordem, e anota o limite de cada sorteio.
 class ScriptedRandom implements RandomSource {

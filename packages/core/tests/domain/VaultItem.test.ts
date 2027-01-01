@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { VaultItem } from "./VaultItem";
+import { VaultItem } from "../../src/domain/VaultItem";
 
 const EMAIL = {
   name: "E-mail",

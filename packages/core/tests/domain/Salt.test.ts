@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
-import type { RandomSource } from "../ports/RandomSource";
-import { Salt } from "./Salt";
+import type { RandomSource } from "../../src/ports/RandomSource";
+import { Salt } from "../../src/domain/Salt";
 
 describe("Salt", () => {
   test("sorteia 16 bytes, cada um de 0 a 255", () => {

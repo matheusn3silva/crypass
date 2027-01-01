@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { KdfParameters } from "./KdfParameters";
+import { KdfParameters } from "../../src/domain/KdfParameters";
 
 const MINIMUM = { memoryKiB: 19_456, passes: 2, parallelism: 1 };
 

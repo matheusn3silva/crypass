@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
-import type { RandomSource } from "../ports/RandomSource";
-import { VaultKey } from "./VaultKey";
+import type { RandomSource } from "../../src/ports/RandomSource";
+import { VaultKey } from "../../src/domain/VaultKey";
 
 describe("VaultKey", () => {
   test("sorteia 32 bytes, cada um de 0 a 255", () => {

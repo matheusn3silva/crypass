@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
-import { DecryptionError, type Cipher, type EncryptedData } from "../ports/Cipher";
-import { VaultKey } from "./VaultKey";
-import { VaultKeyWrapper } from "./VaultKeyWrapper";
+import { DecryptionError, type Cipher, type EncryptedData } from "../../src/ports/Cipher";
+import { VaultKey } from "../../src/domain/VaultKey";
+import { VaultKeyWrapper } from "../../src/domain/VaultKeyWrapper";
 
 // Dublê: não cifra nada, só confere se a chave e a etiqueta de abrir são as de fechar.
 class FakeCipher implements Cipher {

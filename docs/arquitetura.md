@@ -57,7 +57,7 @@ crypass/
   supabase/          tabelas e regras de acesso
 ```
 
-As pastas nascem na aula que precisar delas.
+As pastas nascem na aula que precisar delas. Cada pacote tem `src/`, com o código do app, e `tests/`, com os testes nas mesmas subpastas: `src/domain/Vault.ts` é testado em `tests/domain/Vault.test.ts`.
 
 ## Classes principais
 

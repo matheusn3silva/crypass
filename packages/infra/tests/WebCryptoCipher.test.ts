@@ -1,7 +1,7 @@
 import { DecryptionError } from "@crypass/core";
 import { hexToBytes } from "@noble/hashes/utils.js";
 import { describe, expect, test } from "vitest";
-import { WebCryptoCipher } from "./WebCryptoCipher";
+import { WebCryptoCipher } from "../src/WebCryptoCipher";
 
 describe("WebCryptoCipher", () => {
   const cipher = new WebCryptoCipher();

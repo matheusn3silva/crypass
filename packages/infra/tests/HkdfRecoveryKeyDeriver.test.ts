@@ -1,7 +1,7 @@
 import { RecoveryCode } from "@crypass/core";
 import { bytesToHex } from "@noble/hashes/utils.js";
 import { describe, expect, test } from "vitest";
-import { HkdfRecoveryKeyDeriver } from "./HkdfRecoveryKeyDeriver";
+import { HkdfRecoveryKeyDeriver } from "../src/HkdfRecoveryKeyDeriver";
 
 describe("HkdfRecoveryKeyDeriver", () => {
   const deriver = new HkdfRecoveryKeyDeriver();

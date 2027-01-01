@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { WebCryptoRandomSource } from "./WebCryptoRandomSource";
+import { WebCryptoRandomSource } from "../src/WebCryptoRandomSource";
 
 const HIGHEST = 2 ** 32 - 1;
 
