@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
-import type { RandomSource } from "../ports/RandomSource";
-import { PasswordGenerator } from "./PasswordGenerator";
-import { PasswordPolicy } from "./PasswordPolicy";
+import type { RandomSource } from "../../src/ports/RandomSource";
+import { PasswordGenerator } from "../../src/domain/PasswordGenerator";
+import { PasswordPolicy } from "../../src/domain/PasswordPolicy";
 
 class FixedRandom implements RandomSource {
   readonly #value: number;

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
-import { Vault } from "./Vault";
-import { VaultItem } from "./VaultItem";
+import { Vault } from "../../src/domain/Vault";
+import { VaultItem } from "../../src/domain/VaultItem";
 
 function createItem(id: string, password = "senha-falsa"): VaultItem {
   return new VaultItem(id, {

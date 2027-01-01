@@ -7,10 +7,10 @@ import {
   VaultKeyWrapper,
 } from "@crypass/core";
 import { describe, expect, test } from "vitest";
-import { Argon2KeyDeriver } from "./Argon2KeyDeriver";
-import { HkdfRecoveryKeyDeriver } from "./HkdfRecoveryKeyDeriver";
-import { WebCryptoCipher } from "./WebCryptoCipher";
-import { WebCryptoRandomSource } from "./WebCryptoRandomSource";
+import { Argon2KeyDeriver } from "../src/Argon2KeyDeriver";
+import { HkdfRecoveryKeyDeriver } from "../src/HkdfRecoveryKeyDeriver";
+import { WebCryptoCipher } from "../src/WebCryptoCipher";
+import { WebCryptoRandomSource } from "../src/WebCryptoRandomSource";
 
 // Aqui não há dublê: são as mesmas peças que o app vai usar.
 describe("as duas entradas do cofre", () => {

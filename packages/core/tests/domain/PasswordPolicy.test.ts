@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { PasswordPolicy, type CharacterType } from "./PasswordPolicy";
+import { PasswordPolicy, type CharacterType } from "../../src/domain/PasswordPolicy";
 
 describe("PasswordPolicy", () => {
   test("guarda o tamanho e os tipos pedidos", () => {

@@ -1,7 +1,7 @@
 import { KdfParameters, Salt } from "@crypass/core";
 import { bytesToHex } from "@noble/hashes/utils.js";
 import { describe, expect, test } from "vitest";
-import { Argon2KeyDeriver } from "./Argon2KeyDeriver";
+import { Argon2KeyDeriver } from "../src/Argon2KeyDeriver";
 
 const FAKE_PASSWORD = "senha-falsa-de-teste";
 

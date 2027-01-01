@@ -37,6 +37,7 @@ Antes de entregar ou explicar algo, confira item por item, com o rigor de uma re
 - TypeScript em modo `strict`, sem `any`. Nomes de código em inglês, como nas empresas; comentários só para explicar um porquê, em português.
 - Orientação a objetos no núcleo (`packages/core`): classes pequenas, campos privados, dependências recebidas pelo construtor. Composição antes de herança. Nas telas, componentes de função do React; não force classes ali.
 - `packages/core` não importa nada de Chrome, React, Supabase nem do navegador. Ele define interfaces (portas); quem conversa com o mundo de fora são os adaptadores.
+- Testes ficam em `tests/`, nas mesmas subpastas de `src/`. Nenhum teste dentro de `src/`.
 - Toda regra do núcleo tem teste. Rode `npm run check` (tipos, lint e testes) antes de dizer que algo está pronto e mostre o resultado real.
 - Crie pasta, pacote ou dependência só na aula que precisar deles. Dependência nova exige justificativa, versão exata e lockfile no commit.
 
